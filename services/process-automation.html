@@ -37,22 +37,34 @@
 </head>
 <body class="bg-[#0A1428] text-white">
     <header class="nav-bg fixed top-0 left-0 right-0 z-50 border-b border-blue-900/50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
             <a href="/automate-iq/" class="flex items-center gap-3">
                 <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">AI</div>
-                <span class="heading-font text-2xl font-semibold">Automate IQ</span>
+                <span class="heading-font text-xl sm:text-2xl font-semibold">Automate IQ</span>
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm">
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="/automate-iq/services/" class="text-blue-400">Services</a>
+                <a href="/automate-iq/case-studies.html" class="hover:text-blue-400">Results</a>
+                <a href="/automate-iq/insights/" class="hover:text-blue-400">Insights</a>
+                <a href="/automate-iq/about.html" class="hover:text-blue-400">About</a>
                 <a href="/automate-iq/contact.html" class="hover:text-blue-400">Contact</a>
             </nav>
-            <a href="/automate-iq/contact.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+            <a href="/automate-iq/contact.html" class="hidden md:inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0A1428] border-t border-blue-900 px-6 py-4 space-y-4">
+            <a href="/automate-iq/services/" class="block hover:text-blue-400">Services</a>
+            <a href="/automate-iq/case-studies.html" class="block hover:text-blue-400">Results</a>
+            <a href="/automate-iq/insights/" class="block hover:text-blue-400">Insights</a>
+            <a href="/automate-iq/about.html" class="block hover:text-blue-400">About</a>
+            <a href="/automate-iq/contact.html" class="block hover:text-blue-400">Contact</a>
+            <a href="/automate-iq/contact.html" class="block mt-4 px-6 py-3 bg-blue-600 text-center font-semibold rounded-2xl">Start a Project</a>
         </div>
     </header>
 
-    <main class="pt-32 pb-20 max-w-4xl mx-auto px-6">
+    <main class="pt-28 sm:pt-32 pb-20 max-w-4xl mx-auto px-4 sm:px-6">
         <nav class="text-sm text-blue-400 mb-6"><a href="/automate-iq/" class="hover:underline">Home</a> · <a href="/automate-iq/services/" class="hover:underline">Services</a> · Process Automation</nav>
-        <h1 class="heading-font text-5xl font-semibold mb-6">Process automation that removes the boring steps</h1>
+        <h1 class="heading-font text-4xl sm:text-5xl font-semibold mb-6">Process automation that removes the boring steps</h1>
 
         <div class="bg-[#1E2A4D] p-8 rounded-3xl mb-12">
             <h2 class="text-2xl font-semibold mb-3">In 30 seconds</h2>
@@ -95,12 +107,18 @@
         </div>
 
         <div class="mt-16 text-center">
-            <a href="/automate-iq/contact.html" class="px-10 py-5 bg-blue-600 hover:bg-blue-500 text-lg font-semibold rounded-3xl">Request a working session</a>
+            <a href="/automate-iq/contact.html" class="px-10 py-5 bg-blue-600 hover:bg-blue-500 text-lg font-semibold rounded-3xl inline-block">Request a working session</a>
         </div>
     </main>
 
     <footer class="bg-black/40 py-12 border-t border-blue-900 text-center text-xs text-blue-500/70">
         © 2026 Automate IQ · <a href="/automate-iq/services/" class="hover:underline">All services</a>
     </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
 </body>
 </html>
