@@ -48,32 +48,45 @@
       "founder": { "@type": "Person", "name": "Stefano Superina" }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Automate IQ",
+      "url": "https://stefanosupernet-sudo.github.io/automate-iq/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://stefanosupernet-sudo.github.io/automate-iq/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
 </head>
 <body class="bg-[#0A1428] text-white">
-    <header class="nav-bg fixed top-0 left-0 right-0 z-50 border-b border-blue-900/50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <a href="/automate-iq/" class="flex items-center gap-3">
-                <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">AI</div>
-                <span class="heading-font text-2xl font-semibold">Automate IQ</span>
+    <header class="nav-bg fixed top-0 left-0 right-0 z-50 border-b border-blue-900/50" role="banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
+            <a href="/automate-iq/" class="flex items-center gap-3" aria-label="Automate IQ home">
+                <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold" aria-hidden="true">AI</div>
+                <span class="heading-font text-xl sm:text-2xl font-semibold">Automate IQ</span>
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Main navigation">
                 <a href="/automate-iq/services/" class="hover:text-blue-400">Services</a>
                 <a href="/automate-iq/case-studies.html" class="hover:text-blue-400">Results</a>
                 <a href="/automate-iq/insights/" class="hover:text-blue-400">Insights</a>
                 <a href="/automate-iq/about.html" class="hover:text-blue-400">About</a>
                 <a href="/automate-iq/contact.html" class="hover:text-blue-400">Contact</a>
             </nav>
-            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
             <a href="/automate-iq/contact.html" class="hidden md:inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-[#0A1428] border-t border-blue-900 px-6 py-4 space-y-4">
+        <nav id="mobile-menu" class="hidden md:hidden bg-[#0A1428] border-t border-blue-900 px-6 py-4 space-y-4" aria-label="Mobile navigation">
             <a href="/automate-iq/services/" class="block hover:text-blue-400">Services</a>
             <a href="/automate-iq/case-studies.html" class="block hover:text-blue-400">Results</a>
             <a href="/automate-iq/insights/" class="block hover:text-blue-400">Insights</a>
             <a href="/automate-iq/about.html" class="block hover:text-blue-400">About</a>
             <a href="/automate-iq/contact.html" class="block hover:text-blue-400">Contact</a>
             <a href="/automate-iq/contact.html" class="block mt-4 px-6 py-3 bg-blue-600 text-center font-semibold rounded-2xl">Start a Project</a>
-        </div>
+        </nav>
     </header>
 
     <section class="hero-bg pt-32 pb-24 min-h-screen flex items-center">
@@ -167,7 +180,7 @@
         </div>
     </section>
 
-    <footer class="bg-black/40 py-16 border-t border-blue-900">
+    <footer class="bg-black/40 py-16 border-t border-blue-900" role="contentinfo">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <div class="flex items-center justify-center gap-3 mb-6">
                 <div class="w-8 h-8 bg-blue-600 rounded-2xl flex items-center justify-center">AI</div>
@@ -179,8 +192,12 @@
     </footer>
 
     <script>
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', function() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', !isHidden);
+            menuBtn.setAttribute('aria-label', isHidden ? 'Open menu' : 'Close menu');
         });
     </script>
 </body>
