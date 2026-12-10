@@ -7,8 +7,6 @@
     <meta name="description" content="Practical AI services for B2B: process automation, AI agents and assistants, intelligent websites and apps, and business intelligence. Clear scope, measurable results.">
     <link rel="icon" href="/automate-iq/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://stefanosupernet-sudo.github.io/automate-iq/services/">
-
-    <!-- Open Graph -->
     <meta property="og:title" content="AI Services | Process Automation, Agents & Intelligent Systems | Automate IQ">
     <meta property="og:description" content="Practical AI services for B2B: process automation, AI agents, intelligent apps and business intelligence. Clear scope, measurable results.">
     <meta property="og:type" content="website">
@@ -16,13 +14,10 @@
     <meta property="og:site_name" content="Automate IQ">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://stefanosupernet-sudo.github.io/automate-iq/og-image.png">
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AI Services | Automate IQ">
     <meta name="twitter:description" content="Process automation, AI agents, intelligent apps and business intelligence for B2B teams.">
     <meta name="twitter:image" content="https://stefanosupernet-sudo.github.io/automate-iq/og-image.png">
-
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -35,10 +30,10 @@
 </head>
 <body class="bg-[#0A1428] text-white">
     <header class="nav-bg fixed top-0 left-0 right-0 z-50 border-b border-blue-900/50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
             <a href="/automate-iq/" class="flex items-center gap-3">
                 <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">AI</div>
-                <span class="heading-font text-2xl font-semibold">Automate IQ</span>
+                <span class="heading-font text-xl sm:text-2xl font-semibold">Automate IQ</span>
             </a>
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="/automate-iq/services/" class="text-blue-400">Services</a>
@@ -47,21 +42,30 @@
                 <a href="/automate-iq/about.html" class="hover:text-blue-400">About</a>
                 <a href="/automate-iq/contact.html" class="hover:text-blue-400">Contact</a>
             </nav>
-            <a href="/automate-iq/contact.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+            <a href="/automate-iq/contact.html" class="hidden md:inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0A1428] border-t border-blue-900 px-6 py-4 space-y-4">
+            <a href="/automate-iq/services/" class="block hover:text-blue-400">Services</a>
+            <a href="/automate-iq/case-studies.html" class="block hover:text-blue-400">Results</a>
+            <a href="/automate-iq/insights/" class="block hover:text-blue-400">Insights</a>
+            <a href="/automate-iq/about.html" class="block hover:text-blue-400">About</a>
+            <a href="/automate-iq/contact.html" class="block hover:text-blue-400">Contact</a>
+            <a href="/automate-iq/contact.html" class="block mt-4 px-6 py-3 bg-blue-600 text-center font-semibold rounded-2xl">Start a Project</a>
         </div>
     </header>
 
-    <main class="pt-32 pb-20">
-        <div class="max-w-7xl mx-auto px-6">
+    <main class="pt-28 sm:pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <nav class="text-sm text-blue-400 mb-6"><a href="/automate-iq/" class="hover:underline">Home</a> · Services</nav>
             <span class="section-header text-sm font-semibold tracking-widest">SERVICES</span>
-            <h1 class="heading-font text-5xl font-semibold mt-3 mb-6">Practical AI that pays for itself</h1>
+            <h1 class="heading-font text-4xl sm:text-5xl font-semibold mt-3 mb-6">Practical AI that pays for itself</h1>
             <p class="text-xl text-blue-100 max-w-3xl mb-16">We do not sell technology for its own sake. We take one repetitive process, make it smaller, and leave a human accountable. Then we expand only when the numbers make sense.</p>
 
             <div class="grid md:grid-cols-2 gap-8">
-                <a href="/automate-iq/services/process-automation.html" class="bg-[#1E2A4D] p-10 rounded-3xl hover:-translate-y-1 transition-all block">
+                <a href="/automate-iq/services/process-automation.html" class="bg-[#1E2A4D] p-8 sm:p-10 rounded-3xl hover:-translate-y-1 transition-all block">
                     <div class="text-5xl mb-6">⚡</div>
-                    <h2 class="text-3xl font-semibold mb-4">Process Automation</h2>
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-4">Process Automation</h2>
                     <p class="text-blue-100 mb-6">Eliminate repetitive tasks with intelligent workflows. From invoice processing to customer onboarding — let AI handle the heavy lifting while you stay in control.</p>
                     <ul class="space-y-2 text-sm text-blue-100">
                         <li>• Document and invoice processing</li>
@@ -70,10 +74,9 @@
                     </ul>
                     <span class="inline-block mt-6 text-blue-400">Learn more →</span>
                 </a>
-
-                <a href="/automate-iq/services/ai-agents-assistants.html" class="bg-[#1E2A4D] p-10 rounded-3xl hover:-translate-y-1 transition-all block border border-blue-600">
+                <a href="/automate-iq/services/ai-agents-assistants.html" class="bg-[#1E2A4D] p-8 sm:p-10 rounded-3xl hover:-translate-y-1 transition-all block border border-blue-600">
                     <div class="text-5xl mb-6">🤖</div>
-                    <h2 class="text-3xl font-semibold mb-4">AI Agents & Assistants</h2>
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-4">AI Agents & Assistants</h2>
                     <p class="text-blue-100 mb-6">Answers from your own documents and procedures. Customer or internal questions handled automatically, with clear human handover when it matters.</p>
                     <ul class="space-y-2 text-sm text-blue-100">
                         <li>• Customer support bots</li>
@@ -82,10 +85,9 @@
                     </ul>
                     <span class="inline-block mt-6 text-blue-400">Learn more →</span>
                 </a>
-
-                <a href="/automate-iq/services/intelligent-websites-apps.html" class="bg-[#1E2A4D] p-10 rounded-3xl hover:-translate-y-1 transition-all block">
+                <a href="/automate-iq/services/intelligent-websites-apps.html" class="bg-[#1E2A4D] p-8 sm:p-10 rounded-3xl hover:-translate-y-1 transition-all block">
                     <div class="text-5xl mb-6">🌐</div>
-                    <h2 class="text-3xl font-semibold mb-4">Intelligent Websites & Apps</h2>
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-4">Intelligent Websites & Apps</h2>
                     <p class="text-blue-100 mb-6">Modern digital experiences that adapt, learn and reduce manual work. Built around how your business actually operates.</p>
                     <ul class="space-y-2 text-sm text-blue-100">
                         <li>• Smart chatbots on your site</li>
@@ -94,10 +96,9 @@
                     </ul>
                     <span class="inline-block mt-6 text-blue-400">Learn more →</span>
                 </a>
-
-                <a href="/automate-iq/services/business-intelligence.html" class="bg-[#1E2A4D] p-10 rounded-3xl hover:-translate-y-1 transition-all block">
+                <a href="/automate-iq/services/business-intelligence.html" class="bg-[#1E2A4D] p-8 sm:p-10 rounded-3xl hover:-translate-y-1 transition-all block">
                     <div class="text-5xl mb-6">📊</div>
-                    <h2 class="text-3xl font-semibold mb-4">Business Intelligence</h2>
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-4">Business Intelligence</h2>
                     <p class="text-blue-100 mb-6">Turn your data into actionable insights. Predictive analytics, automated reporting and decision-support systems powered by AI.</p>
                     <ul class="space-y-2 text-sm text-blue-100">
                         <li>• Real-time dashboards</li>
@@ -108,10 +109,10 @@
                 </a>
             </div>
 
-            <div class="mt-20 bg-[#13223F] p-10 rounded-3xl text-center">
-                <h2 class="heading-font text-3xl font-semibold mb-4">How we typically start</h2>
+            <div class="mt-20 bg-[#13223F] p-8 sm:p-10 rounded-3xl text-center">
+                <h2 class="heading-font text-2xl sm:text-3xl font-semibold mb-4">How we typically start</h2>
                 <p class="text-blue-100 max-w-2xl mx-auto mb-8">We map the process that costs the most time or mistakes, define a narrow first win, then expand only when the numbers make sense.</p>
-                <a href="/automate-iq/contact.html" class="px-8 py-4 bg-blue-600 hover:bg-blue-500 font-semibold rounded-2xl">Request a working session</a>
+                <a href="/automate-iq/contact.html" class="px-8 py-4 bg-blue-600 hover:bg-blue-500 font-semibold rounded-2xl inline-block">Request a working session</a>
             </div>
         </div>
     </main>
@@ -121,5 +122,11 @@
             © 2026 Automate IQ · <a href="/automate-iq/" class="hover:underline">Home</a> · <a href="/automate-iq/privacy.html" class="hover:underline">Privacy</a> · <a href="/automate-iq/faq.html" class="hover:underline">FAQ</a>
         </div>
     </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
 </body>
 </html>
