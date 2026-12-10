@@ -8,6 +8,7 @@
     <meta name="keywords" content="AI automation, business process automation, AI agents, workflow automation, intelligent apps, business intelligence, AI for companies">
     <meta name="robots" content="index,follow">
     <meta name="author" content="Stefano Superina">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://stefanosupernet-sudo.github.io/automate-iq/">
     <meta property="og:title" content="Automate IQ | Practical AI Automation for Business">
     <meta property="og:description" content="Practical AI systems that cut repetitive work and deliver measurable results.">
@@ -48,7 +49,16 @@
                 <a href="/about.html" class="hover:text-blue-400">About</a>
                 <a href="/contact.html" class="hover:text-blue-400">Contact</a>
             </nav>
-            <a href="/contact.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+            <a href="/contact.html" class="hidden md:inline-block px-6 py-3 bg-blue-600 hover:bg-blue-500 text-sm font-semibold rounded-2xl">Start a Project</a>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0A1428] border-t border-blue-900 px-6 py-4 space-y-4">
+            <a href="/services/" class="block hover:text-blue-400">Services</a>
+            <a href="/case-studies.html" class="block hover:text-blue-400">Results</a>
+            <a href="/insights/" class="block hover:text-blue-400">Insights</a>
+            <a href="/about.html" class="block hover:text-blue-400">About</a>
+            <a href="/contact.html" class="block hover:text-blue-400">Contact</a>
+            <a href="/contact.html" class="block mt-4 px-6 py-3 bg-blue-600 text-center font-semibold rounded-2xl">Start a Project</a>
         </div>
     </header>
 
@@ -153,5 +163,11 @@
             <div class="text-xs text-blue-500/70">© 2026 Automate IQ. All rights reserved. · <a href="/privacy.html" class="hover:underline">Privacy</a> · <a href="/faq.html" class="hover:underline">FAQ</a></div>
         </div>
     </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
 </body>
 </html>
