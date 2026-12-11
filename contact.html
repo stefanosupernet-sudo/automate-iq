@@ -66,6 +66,7 @@
                 <textarea id="message" rows="5" placeholder="Describe the process that costs the most time or mistakes..." required class="w-full bg-white/5 border border-blue-800 focus:border-blue-500 rounded-3xl px-6 py-4 outline-none resize-none"></textarea>
                 <button type="submit" class="w-full py-6 bg-blue-600 hover:bg-blue-500 font-semibold text-lg rounded-3xl">SEND MESSAGE</button>
             </form>
+            <p id="formStatus" class="text-center text-sm mt-6 hidden" role="status"></p>
             <p class="text-center text-xs text-blue-400 mt-8">We'll respond within 24 hours. Your data is safe.</p>
         </div>
     </main>
@@ -74,6 +75,11 @@
     <script>
         emailjs.init("hloKK0hFvxtyCz8U-hH1J");
         const RECIPIENTS = "stefano.superina@gmail.com, dj.janev@gmail.com";
+        function showStatus(text, ok) {
+            const status = document.getElementById("formStatus");
+            status.textContent = text;
+            status.className = "text-center text-sm mt-6 " + (ok ? "text-emerald-400" : "text-red-400");
+        }
         async function handleSubmit(e) {
             e.preventDefault();
             const btn = e.target.querySelector("button");
@@ -89,8 +95,15 @@
                 to_email: RECIPIENTS
             };
             emailjs.send("service_mn5blqm", "template_j12epfp", templateParams)
-                .then(() => { alert("Thank you! Your message has been sent."); e.target.reset(); })
-                .catch((error) => { alert("Error sending message."); console.log(error); })
+                .then(() => {
+                    showStatus("Thank you. Your message has been sent.", true);
+                    e.target.reset();
+                })
+                .catch((error) => {
+                    const detail = (error && (error.text || error.message)) || "Unknown error";
+                    showStatus("Error sending message: " + detail, false);
+                    console.log(error);
+                })
                 .finally(() => { btn.disabled = false; btn.innerHTML = "SEND MESSAGE"; });
         }
         const menuBtn = document.getElementById('mobile-menu-btn');
