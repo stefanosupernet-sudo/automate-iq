@@ -64,6 +64,7 @@
                 </div>
                 <input type="text" id="company" placeholder="Company name" class="w-full bg-white/5 border border-blue-800 focus:border-blue-500 rounded-2xl px-6 py-4 outline-none">
                 <textarea id="message" rows="5" placeholder="Describe the process that costs the most time or mistakes..." required class="w-full bg-white/5 border border-blue-800 focus:border-blue-500 rounded-3xl px-6 py-4 outline-none resize-none"></textarea>
+                <div id="recaptcha-wrap" class="flex justify-center min-h-0"></div>
                 <button type="submit" class="w-full py-6 bg-blue-600 hover:bg-blue-500 font-semibold text-lg rounded-3xl">SEND MESSAGE</button>
             </form>
             <p id="formStatus" class="text-center text-sm mt-6 hidden" role="status"></p>
@@ -75,16 +76,54 @@
     <script>
         emailjs.init("-5n27Y6TitWtTZblW");
         const RECIPIENTS = "stefano.superina@gmail.com, dj.janev@gmail.com";
+        const RECAPTCHA_SITE_KEY = "";
+        let captchaWidgetId = null;
+
+        window.onRecaptchaLoad = function () {
+            if (!RECAPTCHA_SITE_KEY) return;
+            captchaWidgetId = grecaptcha.render("recaptcha-wrap", {
+                sitekey: RECAPTCHA_SITE_KEY,
+                theme: "dark"
+            });
+        };
+
+        if (RECAPTCHA_SITE_KEY) {
+            const recaptchaScript = document.createElement("script");
+            recaptchaScript.src = "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
+            recaptchaScript.async = true;
+            recaptchaScript.defer = true;
+            document.head.appendChild(recaptchaScript);
+        }
+
         function showStatus(text, ok) {
             const status = document.getElementById("formStatus");
             status.textContent = text;
             status.className = "text-center text-sm mt-6 " + (ok ? "text-emerald-400" : "text-red-400");
         }
+
+        function resetCaptcha() {
+            if (captchaWidgetId !== null && window.grecaptcha) {
+                grecaptcha.reset(captchaWidgetId);
+            }
+        }
+
         async function handleSubmit(e) {
             e.preventDefault();
             const btn = e.target.querySelector("button");
             btn.disabled = true;
             btn.innerHTML = "Sending...";
+
+            let captchaToken = "";
+            if (RECAPTCHA_SITE_KEY) {
+                captchaToken = window.grecaptcha ? grecaptcha.getResponse(captchaWidgetId) : "";
+                if (!captchaToken) {
+                    showStatus("Please confirm you are not a robot.", false);
+                    btn.disabled = false;
+                    btn.innerHTML = "SEND MESSAGE";
+                    return;
+                }
+            }
+
             const senderEmail = document.getElementById("email").value;
             const templateParams = {
                 name: document.getElementById("name").value,
@@ -92,16 +131,19 @@
                 company: document.getElementById("company").value,
                 message: document.getElementById("message").value,
                 reply_to: senderEmail,
-                to_email: RECIPIENTS
+                to_email: RECIPIENTS,
+                "g-recaptcha-response": captchaToken
             };
             emailjs.send("service_eb19zkf", "template_fxzcvos", templateParams)
                 .then(() => {
                     showStatus("Thank you. Your message has been sent.", true);
                     e.target.reset();
+                    resetCaptcha();
                 })
                 .catch((error) => {
                     const detail = (error && (error.text || error.message)) || "Unknown error";
                     showStatus("Error sending message: " + detail, false);
+                    resetCaptcha();
                     console.log(error);
                 })
                 .finally(() => { btn.disabled = false; btn.innerHTML = "SEND MESSAGE"; });
