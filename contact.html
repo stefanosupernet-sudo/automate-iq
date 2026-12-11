@@ -73,20 +73,24 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         emailjs.init("hloKK0hFvxtyCz8U-hH1J");
+        const RECIPIENTS = "stefano.superina@gmail.com, dj.janev@gmail.com";
         async function handleSubmit(e) {
             e.preventDefault();
             const btn = e.target.querySelector("button");
             btn.disabled = true;
             btn.innerHTML = "Sending...";
+            const senderEmail = document.getElementById("email").value;
             const templateParams = {
                 name: document.getElementById("name").value,
-                email: document.getElementById("email").value,
+                email: senderEmail,
                 company: document.getElementById("company").value,
-                message: document.getElementById("message").value
+                message: document.getElementById("message").value,
+                reply_to: senderEmail,
+                to_email: RECIPIENTS
             };
             emailjs.send("service_mn5blqm", "template_j12epfp", templateParams)
-                .then(() => { alert("✅ Thank you! Your message has been sent."); e.target.reset(); })
-                .catch((error) => { alert("❌ Error sending message."); console.log(error); })
+                .then(() => { alert("Thank you! Your message has been sent."); e.target.reset(); })
+                .catch((error) => { alert("Error sending message."); console.log(error); })
                 .finally(() => { btn.disabled = false; btn.innerHTML = "SEND MESSAGE"; });
         }
         const menuBtn = document.getElementById('mobile-menu-btn');
